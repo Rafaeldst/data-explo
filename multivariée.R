@@ -15,7 +15,7 @@ Dataset$categorie_poste[poste_principale %in% c("CB", "LB", "RB", "LWB", "RWB")]
 Dataset$categorie_poste[poste_principale %in% c("CDM", "CM", "CAM", "LM", "RM")] <- "Milieu"
 Dataset$categorie_poste <- factor(Dataset$categorie_poste)
 
-# --- ACP NORMEE ---
+# ACP NORMEE 
 donnees_acp <- Dataset[, vars_quanti]
 
 acp_fc26 <- PCA(donnees_acp, scale.unit = TRUE, graph = FALSE)
