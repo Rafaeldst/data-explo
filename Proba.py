@@ -1,14 +1,12 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-
 def lcg_simulation(a, c, m, x0, N=10000, nom="LCG", afficher_graph=True):
     """
     Simulation de la loi uniforme U(0, 1) par la méthode du générateur
     congruentiel linéaire (LCG) : X_{n+1} = (a * X_n + c) mod m, u_n = X_n / m.
 
-    Paramètres
-    ----------
+    Paramètres:
     a, c, m : int
         Multiplicateur, incrément et module du LCG.
     x0 : int
@@ -20,9 +18,7 @@ def lcg_simulation(a, c, m, x0, N=10000, nom="LCG", afficher_graph=True):
     afficher_graph : bool
         Si True, affiche les graphiques de diagnostic.
 
-    Retourne
-    --------
-    dict : échantillon, statistiques théoriques et empiriques, période estimée.
+    Retourne: dict : échantillon, statistiques théoriques et empiriques, période estimée.
     """
     X = np.empty(N, dtype=np.int64)
     X[0] = x0
@@ -44,7 +40,7 @@ def lcg_simulation(a, c, m, x0, N=10000, nom="LCG", afficher_graph=True):
         fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
         fig.suptitle(f"{nom}  (a={a}, c={c}, m={m}, x0={x0})", fontsize=12)
 
-        # 1. Histogramme vs densité théorique f(x) = 1 sur [0, 1]
+        # Histogramme vs densité théorique f(x) = 1 sur [0, 1]
         axes[0].hist(u, bins=25, range=(0, 1), density=True,
                      edgecolor="black", alpha=0.7, label="Empirique")
         axes[0].axhline(1.0, color="red", linestyle="--", linewidth=2,
@@ -54,7 +50,7 @@ def lcg_simulation(a, c, m, x0, N=10000, nom="LCG", afficher_graph=True):
         axes[0].set_ylabel("Densité")
         axes[0].legend()
 
-        # 2. Nuage de points (u_n, u_{n+1}) pour voir les corrélations/périodes
+        # Nuage de points (u_n, u_{n+1}) pour voir les corrélations/périodes
         axes[1].scatter(u[:2000], u[1:2001], s=8, alpha=0.5)
         axes[1].set_title("Couples consécutifs (u_n, u_{n+1})")
         axes[1].set_xlabel("u_n")
@@ -75,7 +71,6 @@ def lcg_simulation(a, c, m, x0, N=10000, nom="LCG", afficher_graph=True):
         "nb_valeurs_uniques": nb_uniques,
         "corr_lag1": corr_lag1,
     }
-
 
 def comparer_avec_numpy(N=10000):
     """
